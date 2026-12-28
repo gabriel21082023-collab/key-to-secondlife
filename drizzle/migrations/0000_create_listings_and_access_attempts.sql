@@ -1,0 +1,17 @@
+CREATE TABLE public.listings (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), title text NOT NULL, description text NOT NULL DEFAULT '', price numeric(10,2) NOT NULL DEFAULT 0 CHECK(price >= 0), category text NOT NULL, condition text NOT NULL, photo_path text NOT NULL, contact_email text NOT NULL, sold boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.listings TO anon, authenticated;
+GRANT ALL ON public.listings TO service_role;
+ALTER TABLE public.listings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public catalog" ON public.listings FOR SELECT TO anon, authenticated USING(true);
+CREATE INDEX listings_created_idx ON public.listings(created_at DESC,id);
+CREATE INDEX listings_category_idx ON public.listings(category);
+CREATE TABLE public.sign_in_attempts (key text PRIMARY KEY, attempts int NOT NULL, window_start timestamptz NOT NULL DEFAULT now());
+REVOKE ALL ON public.sign_in_attempts FROM anon, authenticated;
+GRANT ALL ON public.sign_in_attempts TO service_role;
+ALTER TABLE public.sign_in_attempts ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.take_sign_in_attempt(_key text, _limit int, _window interval) RETURNS boolean LANGUAGE sql SET search_path = '' AS $$ INSERT INTO public.sign_in_attempts AS a(key,attempts) VALUES(_key,1) ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN a.window_start < now()-_window THEN 1 ELSE a.attempts+1 END,window_start=CASE WHEN a.window_start < now()-_window THEN now() ELSE a.window_start END RETURNING a.attempts<=_limit; $$;
+REVOKE EXECUTE ON FUNCTION public.take_sign_in_attempt FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.take_sign_in_attempt TO service_role;
+CREATE FUNCTION public.return_sign_in_attempt(_key text) RETURNS void LANGUAGE sql SET search_path = '' AS $$ UPDATE public.sign_in_attempts SET attempts=greatest(attempts-1,0) WHERE key=_key; $$;
+REVOKE EXECUTE ON FUNCTION public.return_sign_in_attempt FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.return_sign_in_attempt TO service_role;

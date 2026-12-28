@@ -14,13 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      listings: {
+        Row: {
+          category: string
+          condition: string
+          contact_email: string
+          created_at: string
+          description: string
+          id: string
+          photo_path: string
+          price: number
+          sold: boolean
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          condition: string
+          contact_email: string
+          created_at?: string
+          description?: string
+          id?: string
+          photo_path: string
+          price?: number
+          sold?: boolean
+          title: string
+        }
+        Update: {
+          category?: string
+          condition?: string
+          contact_email?: string
+          created_at?: string
+          description?: string
+          id?: string
+          photo_path?: string
+          price?: number
+          sold?: boolean
+          title?: string
+        }
+        Relationships: []
+      }
+      sign_in_attempts: {
+        Row: {
+          attempts: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      return_sign_in_attempt: { Args: { _key: string }; Returns: undefined }
+      take_sign_in_attempt: {
+        Args: { _key: string; _limit: number; _window: string }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

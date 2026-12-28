@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start with Lovable Cloud for the public catalog and persistent listing photos; data must survive browser changes.
+- Owner access uses a server-verified secret and encrypted, versioned session; every listing mutation must check it because public visitors may only read.
+- Keep photo storage private and issue short-lived URLs only for publicly readable catalog records; anonymous storage writes are never allowed.
