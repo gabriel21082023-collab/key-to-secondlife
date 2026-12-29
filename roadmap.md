@@ -1,6 +1,8 @@
 # Zadania
-- [ ] Publiczny katalog, wyszukiwanie i szczegóły rzeczy.
-- [ ] Zapisywanie ogłoszeń i zdjęć w Lovable Cloud.
-- [ ] Panel właściciela chroniony kluczem: dodawanie, edycja, usuwanie.
-- [ ] Sprawdzenie strony oraz reguł dostępu.
-- [ ] Klucz właściciela — oczekuje na poufny formularz użytkownika.
+- [x] Publiczny katalog, wyszukiwanie i szczegóły rzeczy.
+- [x] Zapisywanie ogłoszeń i zdjęć w Lovable Cloud.
+- [x] Panel właściciela chroniony kluczem: dodawanie, edycja, usuwanie.
+- [x] Sprawdzenie strony oraz reguł dostępu.
+- [x] Klucz właściciela zapisany przez poufny formularz.
+
+- [x] Nazwa Grajtypl, logo z przesłanego zdjęcia i ikona karty.
