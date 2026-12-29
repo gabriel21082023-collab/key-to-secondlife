@@ -6,3 +6,6 @@
 - [x] Klucz właściciela zapisany przez poufny formularz.
 
 - [x] Nazwa Grajtypl, logo z przesłanego zdjęcia i ikona karty.
+
+- [ ] Nowoczesny jasnoniebiesko-biały wygląd liquid glass i nowy slogan.
+- [ ] Zdjęcie elektroniki na początku i sprawdzenie na komputerze oraz telefonie.
