@@ -37,9 +37,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
       - name: Build application
         run: |
-        npm install
-        npm run build
-        with:
+          npm install
+          npm run build
+         with:
           # Upload entire repository
           path: '.'
       - name: Deploy to GitHub Pages
