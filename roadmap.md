@@ -11,3 +11,6 @@
 - [x] Zdjęcie elektroniki na początku i sprawdzenie na komputerze oraz telefonie.
 
 - [x] Rolka Instagrama i przycisk do profilu Grajtypl na dole strony.
+
+- [x] Tytuł, opis, adres główny, podglądy linków i dane Grajtypl dla wyszukiwarek.
+- [x] Sprawdzenie oznaczeń SEO i publicznego katalogu na komputerze oraz telefonie.
