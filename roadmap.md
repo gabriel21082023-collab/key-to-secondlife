@@ -7,5 +7,7 @@
 
 - [x] Nazwa Grajtypl, logo z przesłanego zdjęcia i ikona karty.
 
-- [ ] Nowoczesny jasnoniebiesko-biały wygląd liquid glass i nowy slogan.
-- [ ] Zdjęcie elektroniki na początku i sprawdzenie na komputerze oraz telefonie.
+- [x] Nowoczesny jasnoniebiesko-biały wygląd liquid glass i nowy slogan.
+- [x] Zdjęcie elektroniki na początku i sprawdzenie na komputerze oraz telefonie.
+
+- [x] Rolka Instagrama i przycisk do profilu Grajtypl na dole strony.
